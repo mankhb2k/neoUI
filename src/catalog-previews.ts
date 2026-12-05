@@ -9,6 +9,9 @@ import * as MinimalDialog from "../registry/styles/minimal/dialog/dialog";
 import * as StudioButton from "../registry/styles/studio/button/button";
 import * as StudioCard from "../registry/styles/studio/card/card";
 import * as StudioInput from "../registry/styles/studio/input/input";
+import * as ObsidianInputGroup from "../registry/styles/obsidian/input-group/input-group";
+import * as MinimalInputGroup from "../registry/styles/minimal/input-group/input-group";
+import * as StudioInputGroup from "../registry/styles/studio/input-group/input-group";
 import * as StudioDialog from "../registry/styles/studio/dialog/dialog";
 import * as ObsidianTabs from "../registry/styles/obsidian/tabs/tabs";
 import * as MinimalTabs from "../registry/styles/minimal/tabs/tabs";
@@ -33,7 +36,7 @@ import * as MinimalPagination from "../registry/styles/minimal/pagination/pagina
 import * as StudioPagination from "../registry/styles/studio/pagination/pagination";
 
 export const previewComponents = {
-  obsidian: { ...ObsidianButton, ...ObsidianCard, ...ObsidianInput, ...ObsidianDialog, ...ObsidianTabs, ...ObsidianDropdownMenu, ...ObsidianSelect, ...ObsidianContextMenu, ...ObsidianSeparator, ...ObsidianCheckbox, ...ObsidianPagination },
-  minimal: { ...MinimalButton, ...MinimalCard, ...MinimalInput, ...MinimalDialog, ...MinimalTabs, ...MinimalDropdownMenu, ...MinimalSelect, ...MinimalContextMenu, ...MinimalSeparator, ...MinimalCheckbox, ...MinimalPagination },
-  studio: { ...StudioButton, ...StudioCard, ...StudioInput, ...StudioDialog, ...StudioTabs, ...StudioDropdownMenu, ...StudioSelect, ...StudioContextMenu, ...StudioSeparator, ...StudioCheckbox, ...StudioPagination },
+  obsidian: { ...ObsidianButton, ...ObsidianCard, ...ObsidianInput, ...ObsidianInputGroup, ...ObsidianDialog, ...ObsidianTabs, ...ObsidianDropdownMenu, ...ObsidianSelect, ...ObsidianContextMenu, ...ObsidianSeparator, ...ObsidianCheckbox, ...ObsidianPagination },
+  minimal: { ...MinimalButton, ...MinimalCard, ...MinimalInput, ...MinimalInputGroup, ...MinimalDialog, ...MinimalTabs, ...MinimalDropdownMenu, ...MinimalSelect, ...MinimalContextMenu, ...MinimalSeparator, ...MinimalCheckbox, ...MinimalPagination },
+  studio: { ...StudioButton, ...StudioCard, ...StudioInput, ...StudioInputGroup, ...StudioDialog, ...StudioTabs, ...StudioDropdownMenu, ...StudioSelect, ...StudioContextMenu, ...StudioSeparator, ...StudioCheckbox, ...StudioPagination },
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Code, Copy, CreditCard, LogOut, Pencil, Plus, Settings, Trash2, User } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code, Copy, CreditCard, LogOut, Pencil, Plus, Search, Settings, Trash2, User } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { previewComponents } from "./catalog-previews";
 import type { CatalogStyle } from "./catalog-data";
@@ -19,6 +19,7 @@ type Kit = Pick<
   | "ContextMenu" | "ContextMenuTrigger" | "ContextMenuContent" | "ContextMenuLabel" | "ContextMenuItem"
   | "ContextMenuSeparator" | "ContextMenuShortcut" | "ContextMenuSub" | "ContextMenuSubTrigger" | "ContextMenuSubContent"
   | "Separator" | "Checkbox" | "Pagination"
+  | "InputGroup" | "InputGroupInput" | "InputGroupTextarea" | "InputGroupAddon" | "InputGroupButton" | "InputGroupText"
 >;
 
 type Example = {
@@ -361,6 +362,98 @@ const inputExamples: Example[] = [
         Workspace ID
         <Input defaultValue="neonix-7f3a" disabled />
       </label>
+    ),
+  },
+];
+
+const inputGroupExamples: Example[] = [
+  {
+    id: "default",
+    title: "Default",
+    description: <>Place the addon after the input in the DOM. Use <code>align</code> to position it at the start or end.</>,
+    code: `import { Search } from "lucide-react"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+
+<InputGroup>
+  <InputGroupInput placeholder="Search projects..." />
+  <InputGroupAddon align="inline-start">
+    <Search aria-hidden="true" />
+  </InputGroupAddon>
+</InputGroup>`,
+    render: ({ InputGroup, InputGroupInput, InputGroupAddon }) => (
+      <div className={css.exampleInput}>
+        <InputGroup>
+          <InputGroupInput placeholder="Search projects..." />
+          <InputGroupAddon align="inline-start"><Search aria-hidden="true" /></InputGroupAddon>
+        </InputGroup>
+      </div>
+    ),
+  },
+  {
+    id: "text-addons",
+    title: "Text Addons",
+    description: <>Add fixed prefixes and suffixes for values such as currency, units, or URLs.</>,
+    code: `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
+
+<InputGroup>
+  <InputGroupInput placeholder="0.00" />
+  <InputGroupAddon align="inline-start"><InputGroupText>$</InputGroupText></InputGroupAddon>
+  <InputGroupAddon align="inline-end"><InputGroupText>USD</InputGroupText></InputGroupAddon>
+</InputGroup>`,
+    render: ({ InputGroup, InputGroupInput, InputGroupAddon, InputGroupText }) => (
+      <div className={css.exampleInput}>
+        <InputGroup>
+          <InputGroupInput placeholder="0.00" />
+          <InputGroupAddon align="inline-start"><InputGroupText>$</InputGroupText></InputGroupAddon>
+          <InputGroupAddon align="inline-end"><InputGroupText>USD</InputGroupText></InputGroupAddon>
+        </InputGroup>
+      </div>
+    ),
+  },
+  {
+    id: "button",
+    title: "Button",
+    description: <>Use <code>InputGroupButton</code> for a compact action next to the field.</>,
+    code: `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+
+<InputGroup>
+  <InputGroupInput placeholder="Type to search..." />
+  <InputGroupAddon align="inline-end">
+    <InputGroupButton variant="default">Search</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>`,
+    render: ({ InputGroup, InputGroupInput, InputGroupAddon, InputGroupButton }) => (
+      <div className={css.exampleInput}>
+        <InputGroup>
+          <InputGroupInput placeholder="Type to search..." />
+          <InputGroupAddon align="inline-end"><InputGroupButton variant="default">Search</InputGroupButton></InputGroupAddon>
+        </InputGroup>
+      </div>
+    ),
+  },
+  {
+    id: "textarea",
+    title: "Textarea",
+    description: <>Use block alignment to place helper text or actions above or below a textarea.</>,
+    code: `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group"
+
+<InputGroup>
+  <InputGroupTextarea placeholder="Write a message..." />
+  <InputGroupAddon align="block-end">
+    <InputGroupText>0/280</InputGroupText>
+    <InputGroupButton size="sm" variant="default">Send</InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>`,
+    render: ({ InputGroup, InputGroupTextarea, InputGroupAddon, InputGroupText, InputGroupButton }) => (
+      <div className={css.exampleInput}>
+        <InputGroup>
+          <InputGroupTextarea placeholder="Write a message..." />
+          <InputGroupAddon align="block-end">
+            <InputGroupText>0/280</InputGroupText>
+            <InputGroupButton size="sm" variant="default">Send</InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
     ),
   },
 ];
@@ -1330,6 +1423,7 @@ const exampleSets: Record<string, Example[]> = {
   button: buttonExamples,
   card: cardExamples,
   input: inputExamples,
+  "input-group": inputGroupExamples,
   dialog: dialogExamples,
   tabs: tabsExamples,
   "dropdown-menu": dropdownMenuExamples,

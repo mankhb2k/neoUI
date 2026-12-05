@@ -70,6 +70,16 @@
       ]
     },
     {
+      "name": "input-group",
+      "label": "Input Group",
+      "description": "Combine inputs and textareas with aligned addons, buttons, and helper text.",
+      "category": "Forms",
+      "files": [
+        "input-group/input-group.tsx",
+        "input-group/input-group.module.css"
+      ]
+    },
+    {
       "name": "dialog",
       "label": "Dialog",
       "description": "A modal with a fixed header that has a close button, a content area and a fixed footer.",

@@ -10,13 +10,14 @@ const [command, ...args] = process.argv.slice(2);
 const styleAliases = new Map([
   ["obsidian", "obsidian"],
   ["minimal", "minimal"],
+  ["studio", "studio"],
 ]);
 
 function showHelp() {
   console.log(`Neonix UI
 
-  npx --yes --package=github:mankhb2k/neoUI neonix init [--style obsidian|minimal] [--mode light|dark]
-  npx --yes --package=github:mankhb2k/neoUI neonix add <component|--all> [--style obsidian|minimal]
+  npx --yes --package=github:mankhb2k/neoUI neonix init [--style obsidian|minimal|studio] [--mode light|dark]
+  npx --yes --package=github:mankhb2k/neoUI neonix add <component|--all> [--style obsidian|minimal|studio]
   npx --yes --package=github:mankhb2k/neoUI neonix list`);
 }
 
@@ -41,7 +42,7 @@ function readOptions(values, allowedFlags) {
 
 function resolveStyle(value = "obsidian") {
   const name = styleAliases.get(value.toLowerCase());
-  if (!name) throw new Error(`Unknown style: ${value}. Choose obsidian or minimal.`);
+  if (!name) throw new Error(`Unknown style: ${value}. Choose obsidian, minimal, or studio.`);
   return name;
 }
 
@@ -173,7 +174,7 @@ async function run() {
   }
 
   if (command === "list") {
-    console.log("Styles: obsidian, minimal\nComponents:");
+    console.log("Styles: obsidian, minimal, studio\nComponents:");
     for (const component of catalog.components) {
       console.log(`  ${component.name.padEnd(10)} ${component.description}`);
     }
