@@ -45,7 +45,7 @@
   transition: color 0.25s ease;
 }
 .item[aria-checked="true"] { color: var(--foreground); }
-.item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.item:focus-visible { outline: none; }
 .item:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* variant="line": no pill, the indicator becomes an underline */
