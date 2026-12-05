@@ -27,7 +27,6 @@
   transition: transform 0.15s ease;
 }
 
-.checkbox:hover:not(:disabled) { border-color: var(--accent); }
 .checkbox:checked,
 .checkbox:indeterminate { background: var(--accent); border-color: var(--accent); }
 .checkbox:checked::after { transform: rotate(45deg) scale(1); }
